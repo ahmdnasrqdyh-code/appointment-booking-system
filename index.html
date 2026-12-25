@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- <!—صفحة نظام حجز مواعيد مناقشة المشاريع النهائية  -->
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- <!—جعل الصفحة مناسبة لشاشات الجوال  -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نظام حجز مواعيد مناقشة المشاريع النهائية">
+    <title>مناقشة المشاريع النهائية</title>
+    <!-- <!—ربط ملف التنسيقات  -->
+    <link rel="stylesheet" href="Css/main.Css">
+    <!-- <!—ربط ملف الجافا سكربت  -->
+
+</head>
+
+<body>
+
+    <!-- <!—رأس الصفحة: العنوان الرئيسي  -->
+    <header>
+        <div class="header-box">
+            <!-- <!—أيقونة التقويم   -->
+            <div class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                    <path d="M8 3v4M16 3v4M3 10h18"></path>
+                    <path d="M8 14h2M14 14h2M8 17h2M14 17h2"></path>
+                </svg>
+            </div>
+            <div>
+                <h1>مناقشة المشاريع النهائية</h1>
+                <p>احجز موعد مناقشة مشروعك مع محاضر المساق</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- <!—المحتوى الرئيسي للصفحة  -->
+    <main class="container">
+
+        <!-- <!—شريط مراحل الحجز الأربع   -->
+        <nav class="steps-box" aria-label="مراحل الحجز">
+            <ol class="steps">
+                <li class="step active" data-step="1"><span>1</span><strong>المساق</strong></li>
+                <li class="step" data-step="2"><span>2</span><strong>المحاضر</strong></li>
+                <li class="step" data-step="3"><span>3</span><strong>اليوم</strong></li>
+                <li class="step" data-step="4"><span>4</span><strong>الموعد</strong></li>
+            </ol>
+        </nav>
+
+        <!-- <!—رسالة النجاح أو الخطأ   -->
+        <div id="message" class="message" role="status" aria-live="polite" hidden>
+        </div>
+
+        <!-- <!—المرحلة الأولى: اختيار المساق   -->
+        <section class="panel" id="course-page" data-page="1">
+            <div class="title">
+                <h2>اختر المساق</h2>
+                <p>المساقات المتاحة لمناقشة المشاريع النهائية</p>
+            </div>
+            <!-- <!—بطاقات المساقات تنشأ من الجافا سكربت  -->
+            <div class="cards" id="courses">
+            </div>
+        </section>
+
+        <!-- <!—المرحلة الثانية: اختيار المحاضر  -->
+        <section class="panel" id="lecturer-page" data-page="2" hidden>
+            <div class="title">
+                <h2>اختر المحاضر</h2>
+                <!-- <!—اسم المساق الذي اختاره الطالب  -->
+                <p class="note" id="course-note">
+                </p>
+            </div>
+            <!-- <!—بطاقات المحاضرين تنشأ من الجافا سكربت   -->
+            <div class="cards" id="lecturers">
+            </div>
+            <button class="back-btn" type="button" data-back="1">العودة إلى المساقات</button>
+        </section>
+
+        <!-- <!—المرحلة الثالثة: اختيار يوم المناقشة  -->
+        <section class="panel" id="day-page" data-page="3" hidden>
+            <div class="title">
+                <h2>اختر يوم المناقشة</h2>
+                <!-- <!—اسم المحاضر الذي اختاره الطالب   -->
+                <p class="note" id="lecturer-note">
+                </p>
+            </div>
+            <!-- <!—بطاقات الأيام تنشأ من الجافا سكربت   -->
+            <div class="cards" id="days">
+            </div>
+            <button class="back-btn" type="button" data-back="2">العودة إلى
+                المحاضرين</button>
+        </section>
+
+        <!-- <!—المرحلة الرابعة: اختيار الموعد وتسجيل البيانات  -->
+        <section class="panel" id="time-page" data-page="4" hidden>
+            <div class="title">
+                <!-- <h2>اختر موعد المناقشة</h2> -->
+                <!-- <!—اليوم الذي اختاره الطالب   -->
+                <p class="note" id="day-note">
+                </p>
+            </div>
+
+            <div class="time-box">
+
+                <!-- <!—الجانب الخاص ببيانات الطالب  -->
+                <aside class="student-box">
+                    <!-- <!—رسالة تظهر قبل اختيار أي فترة   -->
+                    <div id="choose-msg" class="choose-msg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>
+                        <h3>اختر فترة متاحة</h3>
+                        <p>سيظهر نموذج تسجيل بيانات الطالب هنا</p>
+                    </div>
+
+                    <!-- <!—نموذج بيانات الطالب، يظهر بعد اختيار فترة متاحة   -->
+                    <form id="student-form" class="student-form" hidden>
+                        <h3>بيانات الطالب</h3>
+
+                        <!-- <!—الفترة الزمنية التي اختارها الطالب  -->
+                        <div class="chosen-time">
+                            <span>الموعد المختار</span>
+                            <strong id="chosen-slot"></strong>
+                        </div>
+
+                        <!-- <!—حقل الاسم الكامل: حروف عربية وإنجليزية ومسافات فقط  -->
+                        <div class="field">
+                            <label for="full-name">الاسم الكامل <span>*</span></label>
+                            <input id="full-name" name="full-name" type="text" required minlength="3" maxlength="100"
+                                pattern="[A-Za-zء-ي ]+" autocomplete="name" placeholder="أحمد محمد علي">
+                            <small class="error" id="name-error"></small>
+                        </div>
+
+                        <!-- <!—حقل الرقم الجامعي: 10 أرقام بالضبط   -->
+                        <div class="field">
+                            <label for="student-id">الرقم الجامعي
+                                <span>*</span></label>
+                            <input id="student-id" name="student-id" type="text" required pattern="[0-9]{10}"
+                                minlength="10" maxlength="10" inputmode="numeric" autocomplete="off"
+                                placeholder="2026000001">
+                            <small class="error" id="id-error"></small>
+                        </div>
+
+                        <!-- <!—حقل البريد الإلكتروني  -->
+                        <div class="field">
+                            <label for="email">البريد الإلكتروني
+                                <span>*</span></label>
+                            <input id="email" name="email" type="email" required maxlength="100" autocomplete="email"
+                                placeholder="student@example.com" dir="ltr">
+                            <small class="error" id="email-error"></small>
+                        </div>
+
+                        <!-- <!—حقل عنوان المشروع  -->
+                        <div class="field">
+                            <label for="project-title">عنوان المشروع
+                                <span>*</span></label>
+                            <input id="project-title" name="project-title" type="text" required minlength="5"
+                                maxlength="100" placeholder="نظام إدارة المكتبة">
+                            <small class="error" id="title-error"></small>
+                        </div>
+
+                        <!-- <!—زر تأكيد الحجز  -->
+                        <button class="submit-btn" type="submit"> تاكيد الحجز</button>
+                        <p class="form-error" id="form-error"></p>
+                        <p class="success hidden" id="success-message"></p>
+                    </form>
+                </aside>
+
+                <!-- <!—قسم الفترات الزمنية   -->
+                <section class="slots-box">
+                    <div class="slots-title">
+                        <h3>الفترات الزمنية</h3>
+                        <span>20 دقيقة لكل فترة</span>
+                    </div>
+
+                    <!-- <!—فترات قبل الاستراحة، تنشأ من الجافاسكربت   -->
+                    <div class="slots" id="morning-slots">
+                    </div>
+                    <!-- <!—فترة الاستراحة، لا يمكن الحج خلالها   -->
+                    <div class="break-time">استراحة من
+                        11:00 إلى 12:00</div>
+                    <!-- <!—فترات بعد الاستراحة، تنش  الجافا سكربت \ -->
+                    <div class="slots" id="afternoon-slots">
+                    </div>
+
+                    <!-- <!—دليل ألوان حالات الفترات -->
+                    <div class="legend">
+                        <span><i class="color available"></i>متاح</span>
+                        <span><i class="color booked"></i>محجوز</span>
+                        <span><i class="color break"></i>استراحة</span>
+                    </div>
+                </section>
+
+            </div>
+
+            <button class="back-btn" type="button" data-back="3">العودة
+                إلى الأيام</button>
+        </section>
+
+    </main>
+
+    <!-- <!—ذيل الصفحة \ -->
+    <footer>
+        تطبيق تعليمي لحجز
+        مواعيد مناقشة
+        المشاريع النهائية
+    </footer>
+    <script src="Js/Script.Js"></script>
+
+</body>
+
+</html>
