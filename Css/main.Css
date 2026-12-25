@@ -1,0 +1,839 @@
+/* ألوان المشروع الأساسية */
+:root {
+    --dark: #173f4d;
+    --main: #17808a;
+    --main-dark: #126670;
+    --light: #e6f4f4;
+    --lighter: #f2fafa;
+    --page: #f7f9f9;
+    --white: #ffffff;
+    --text: #24383f;
+    --gray: #64767d;
+    --border: #d7e0e2;
+    --green-bg: #eaf7ee;
+    --green-border: #b9dfc4;
+    --green-text: #247044;
+    --red-bg: #fdecec;
+    --red-border: #f3b8b8;
+    --red-text: #b42318;
+}
+
+/* إعدادات عامة لكل الصفحة */
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "segoe ui", tahoma, arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--page);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* رأس الصفحة */
+header {
+    color: var(--white);
+    background: var(--dark);
+    border-bottom: 4px solid var(--main);
+}
+
+.header-box {
+    width: min(1160px, calc(100% - 40px));
+    margin: auto;
+    padding: 26px 0;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.header-box h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+.header-box p {
+    margin: 4px 0 0;
+    color: #d9e8ea;
+    font-size: 14px;
+}
+
+/* أيقونة التقويم */
+.logo {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 15px;
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* حاوية المحتوى الرئيسي */
+.container {
+    width: min(1160px, calc(100% - 40px));
+    margin: 30px auto 26px;
+}
+
+/* شريط مراحل الحجز */
+.steps-box {
+    padding: 9px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.step {
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 12px;
+    color: var(--gray);
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.step span {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 27px;
+    border-radius: 50%;
+    color: var(--white);
+    background: #8a9aa0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.step strong {
+    font-size: 14px;
+}
+
+/* المرحلة الحالية */
+.step.active {
+    color: var(--dark);
+    background: var(--light);
+    border-color: #a9d6d8;
+}
+
+.step.active span {
+    background: var(--main);
+}
+
+/* المرحلة المنتهية */
+.step.done {
+    color: var(--dark);
+    background: var(--lighter);
+}
+
+.step.done span {
+    background: var(--main-dark);
+    font-size: 0;
+}
+
+.step.done span::after {
+    content: "✓";
+    font-size: 15px;
+}
+
+/* رسالة النجاح أو الخطأ */
+.message {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.message.success {
+    color: var(--green-text);
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+}
+
+.message.error {
+    color: var(--red-text);
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+}
+
+/* صندوق كل مرحلة */
+.panel {
+    margin-top: 18px;
+    padding: 34px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(23, 63, 77, 0.09);
+}
+
+/* عنوان المرحلة */
+.title {
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.title h2 {
+    margin: 0 0 5px;
+    color: var(--dark);
+    font-size: 23px;
+}
+
+.title p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* ملاحظة الاختيار السابق */
+.note {
+    display: inline-block;
+    padding: 4px 11px;
+    color: var(--dark) !important;
+    background: var(--lighter);
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* شبكة البطاقات */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* بطاقة مساق أو محاضر أو يوم */
+.card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.card:hover {
+    border-color: var(--main);
+    box-shadow: 0 12px 28px rgba(23, 63, 77, 0.11);
+}
+
+/* البطاقة الصغيرة المكتوب فيها محاضر فوق اسم المحاضر */
+.card-badge {
+    display: inline-block;
+    background-color: #e0f2f1;
+    color: #00695c;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+/* رمز المساق */
+.code {
+    padding: 3px 11px;
+    color: var(--dark);
+    background: var(--light);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.card h3 {
+    margin: 2px 0 0;
+    color: var(--dark);
+    font-size: 19px;
+}
+
+.card p {
+    margin: 0 0 10px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* بطاقة اليوم */
+.day-card {
+    text-align: center;
+    align-items: stretch;
+}
+
+.day-card time {
+    display: block;
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.day-card .weekday {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* زر اختيار البطاقة وزر تأكيد الحجز */
+.select-btn,
+.submit-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: auto;
+    padding: 10px 20px;
+    color: var(--white);
+    background: var(--main);
+    border: 1px solid var(--main);
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.select-btn:hover,
+.submit-btn:hover {
+    background: var(--main-dark);
+    border-color: var(--main-dark);
+}
+
+.submit-btn {
+    min-height: 49px;
+    margin-top: 6px;
+    font-size: 16px;
+}
+
+/* زر العودة للمرحلة السابقة */
+.back-btn {
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 8px 13px;
+    color: var(--dark);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.back-btn::before {
+    content: "→ ";
+    font-size: 18px;
+}
+
+.back-btn:hover {
+    background: var(--lighter);
+    border-color: var(--light);
+}
+
+/* تقسيم مرحلة الموعد: نموذج وفترات */
+.time-box {
+    display: grid;
+    grid-template-columns: 0.95fr 1.35fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* رسالة اختيار فترة */
+.choose-msg {
+    min-height: 330px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--lighter);
+    border: 1px dashed #a9d6d8;
+    border-radius: 12px;
+}
+
+.choose-msg svg {
+    width: 66px;
+    height: 66px;
+    padding: 15px;
+    color: var(--main);
+    background: var(--white);
+    border: 1px solid var(—light);
+    border-radius: 50%;
+}
+
+.choose-msg h3 {
+    margin: 17px 0 5px;
+    color: var(--dark);
+}
+
+.choose-msg p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* نموذج بيانات الطالب */
+.student-form {
+    padding: 22px;
+    background: var(--page);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.student-form h3 {
+    margin: 0 0 15px;
+    color: var(--dark);
+    font-size: 20px;
+}
+
+/* الموعد المختار داخل النموذج */
+.chosen-time {
+    margin-bottom: 19px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--dark);
+    background: var(--light);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.chosen-time strong {
+    padding: 2px 8px;
+    background: var(--white);
+    border-radius: 5px;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+/* حقل إدخال واحد */
+.field {
+    margin-bottom: 12px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field label span {
+    color: var(--red-text);
+}
+
+.field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    Outline: none;
+}
+
+.field input:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 4px rgba(23, 128, 138, 0.17);
+}
+
+/* حقل فيه خطأ */
+.field input.invalid {
+    border-color: var(--red-text);
+    background: var(--red-bg);
+}
+
+/* رسالة خطأ الحقل */
+.error {
+    display: block;
+    min-height: 19px;
+    margin-top: 3px;
+    color: var(--red-text);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* صندوق الفترات الزمنية */
+.slots-box {
+    padding: 20px;
+    background: var(--page);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.slots-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.slots-title h3 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 19px;
+}
+
+.slots-title span {
+    padding: 3px 9px;
+    color: var(--gray);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* شبكة أزرار الفترات */
+.slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+/* زر فترة متاحة */
+.slot {
+    min-height: 64px;
+    padding: 7px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--green-text);
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+}
+
+.slot:hover:not(:disabled) {
+    color: var(--dark);
+    background: var(--white);
+    border-color: var(--main);
+}
+
+.slot-time {
+    font-size: 12px;
+    font-weight: bold;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.slot-state {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* فترة محجوزة */
+.slot.booked {
+    color: var(--red-text);
+    background: var(--red-bg);
+    border-color: var(--red-border);
+}
+
+/* فترة مختارة حاليًا */
+.slot.selected {
+    color: var(--white);
+    background: var(--main);
+    border-color: var(--main);
+}
+
+/* شريط الاستراحة */
+.break-time {
+    margin: 13px 0;
+    padding: 8px 12px;
+    color: var(--gray);
+    background: #edf1f2;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* دليل ألوان الفترات */
+.legend {
+    margin-top: 17px;
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    color: var(--gray);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.color {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+.color.available {
+    background: var(--green-bg);
+
+
+}
+
+.color.booked {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+}
+
+.color.break {
+    background: #edf1f2;
+    border-color: var(--border);
+}
+
+/* منع الحقول من الخروج خارج حدود النموذج */
+* {
+    box-sizing: border-box;
+}
+
+.student-box,
+.slots-box {
+    min-width: 0;
+}
+
+.field input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+/* ذيل الصفحة */
+footer {
+    padding: 2px 16px 28px;
+    color: var(--gray);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* تفاعل البطاقات والأزرار والفترات */
+.card,
+.select-btn,
+.slot {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.select-btn:hover,
+.slot:hover:not(:disabled) {
+    transform: scale(1.06);
+}
+
+.select-btn:active,
+.slot:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.slot.selected {
+    transform: scale(1.08);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* حركة دخول المراحل */
+.panel {
+    animation: panel-in 0.35s ease;
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حركة رسالة النجاح والخطأ */
+.message {
+    animation: panel-in 0.3s ease;
+}
+
+/* تنسيق الشاشات الصغيرة */
+@media (max-width: 767px) {
+
+    .header-box,
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .header-box {
+        padding: 18px 0;
+        gap: 12px;
+    }
+
+    .header-box h1 {
+        font-size: 22px;
+    }
+
+    .header-box p {
+        font-size: 12px;
+    }
+
+    .logo {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        border-radius: 12px;
+    }
+
+    .logo svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .container {
+        margin: 16px auto;
+    }
+
+    .steps-box {
+        padding: 6px;
+    }
+
+    .steps {
+        gap: 3px;
+    }
+
+    .step {
+        min-height: 64px;
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 2px;
+    }
+
+    .step strong {
+        font-size: 12px;
+    }
+
+    .step span {
+        width: 25px;
+        height: 25px;
+        flex-basis: 25px;
+    }
+
+    .panel {
+        padding: 18px 14px;
+        border-radius: 14px;
+    }
+
+    .title {
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+    }
+
+    .title h2 {
+        font-size: 21px;
+    }
+
+    .cards,
+    .time-box {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .slots-box {
+        grid-row: 1;
+        padding: 14px 10px;
+    }
+
+    .student-box {
+        grid-row: 2;
+    }
+
+    .choose-msg {
+        min-height: 190px;
+    }
+
+    .slots {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .slot {
+        min-height: 62px;
+    }
+
+    .student-form {
+        padding: 17px 14px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+}
+
+/* تنسيق الشاشات المتوسطة */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .time-box {
+        grid-template-columns: 1fr;
+    }
+
+    .slots-box {
+        grid-row: 1;
+    }
+
+    .student-box {
+        grid-row: 2;
+    }
+}
